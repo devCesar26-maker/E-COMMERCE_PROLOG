@@ -1,14 +1,25 @@
-% ==============================================================================
 % TECHMART - MANIPULACAO DINAMICA DE PREFERENCIAS
 % Responsavel: Integrante 2
-% ==============================================================================
-% Contrato da Base de Dados (ja carregado pelo main.pl):
-%   usuario(NomeDoUsuario, ListaDePreferencias).  -> Predicado dinamico
-%   produto(NomeProduto, Categoria, ListaTags).   -> Predicado estatico
-%
-% Tarefas a implementar neste arquivo:
-%   1. cadastrar_usuario(Usuario, Preferencias)     -> usando assertz/1
-%   2. cadastrar_usuario_vip(Usuario, Preferencias) -> usando asserta/1
-%   3. adicionar_preferencia(Usuario, NovaPref)     -> retract + lista + assertz
-%   4. remover_preferencia(Usuario, PrefRemovida)   -> retract + lista + assertz
-% ==============================================================================
+
+%% Cadastra o usuario comum no final da base usando assertz
+cadastrar_usuario(Usuario, Preferencias) :-
+    assertz(usuario(Usuario, Preferencias)).
+
+%% Cadastra o usuario VIP no inicio da base usando asserta
+cadastrar_usuario_vip(Usuario, Preferencias) :-
+    asserta(usuario(Usuario, Preferencias)).
+
+%Adiciona mais uma preferência em determinado usuário
+adicionar_preferencia(Usuario, NovaPref) :-
+    usuario(Usuario, Preferencias),
+    \+ member(NovaPref, Preferencias),
+    append(Preferencias, [NovaPref], NovaLista),
+    retract(usuario(Usuario, Preferencias)),
+    assertz(usuario(Usuario, NovaLista)).
+
+%Remove uma preferência do usuário
+remover_preferencia(Usuario, PrefRemovida) :-
+    usuario(Usuario, Preferencias),
+    selectchk(PrefRemovida, Preferencias, NovaLista),
+    retract(usuario(Usuario, Preferencias)),
+    assertz(usuario(Usuario, NovaLista)).
