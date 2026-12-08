@@ -1,0 +1,11 @@
+# Configurações locais do VS Code
+.vscode/
+
+# Arquivos temporários e de compilação do SWI-Prolog
+*.qlf
+*.swp
+*~
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db

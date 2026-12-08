@@ -4,4 +4,5 @@
 :- consult('base_dados.pl').
 :- consult('manipulacao.pl').
 :- consult('recomendacao.pl').
+:- consult('servidor_web.pl').
 
